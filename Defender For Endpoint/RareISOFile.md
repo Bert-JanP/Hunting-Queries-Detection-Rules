@@ -33,13 +33,13 @@ DeviceFileEvents
 // Filter only on ISO files
 | where FileExtension =~ 'iso'
 // Do not filter on File Rename activities, since this does not change 
-the hash of the file.
+// the hash of the file.
 | where ActionType != 'FileRenamed'
 | where isnotempty(SHA1)
 // Enrich file information
 | invoke FileProfile("SHA1", 10000)
 // Depending on your hunting activities you can alter the threshold for 
-applications that are less rare.
+// applications that are less rare.
 | where GlobalPrevalence <= Threshold
 | project
      DeviceName,

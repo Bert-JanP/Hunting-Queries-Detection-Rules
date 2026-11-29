@@ -8,5 +8,5 @@ ExposureGraphEdges
 | where SourceNodeLabel == "device"
 | where SourceNodeName == DeviceName
 | summarize Total = dcount(TargetNodeName), Details = make_set(TargetNodeName) by EdgeLabel, SourceNodeName
-| project Source = SourceNodeName, Action = EdgeLabel, Details, Tota
+| project Source = SourceNodeName, Action = EdgeLabel, Details, Total
 ```

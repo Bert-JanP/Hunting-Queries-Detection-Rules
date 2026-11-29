@@ -22,6 +22,7 @@ Adverseries perform discovery activities on your network.
 
 ## Defender XDR
 ```KQL
+let NLTestParameters = pack_array("dclist", "dcname", "dsgetdc", "dnsgetdc", "finduser", "domain_trusts", "dsquerydns");
 let BinSize = 30m;
 let Threshold = 3;
 DeviceProcessEvents
@@ -35,6 +36,7 @@ DeviceProcessEvents
 
 ## Sentinel
 ```KQL
+let NLTestParameters = pack_array("dclist", "dcname", "dsgetdc", "dnsgetdc", "finduser", "domain_trusts", "dsquerydns");
 let BinSize = 30m;
 let Threshold = 3;
 DeviceProcessEvents
