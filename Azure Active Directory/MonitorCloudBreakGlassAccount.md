@@ -13,7 +13,7 @@ If an attacker could get access to a break glass account, this account could be 
 
 ## Defender XDR
 ```
-AADSignInEventsBeta
+EntraIdSignInEvents
 | where AccountDisplayName  == "Input display name of account here"
 | project AccountDisplayName,
      Country,
