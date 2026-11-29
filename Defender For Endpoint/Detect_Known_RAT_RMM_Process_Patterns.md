@@ -97,7 +97,7 @@ DeviceProcessEvents
 | extend r_3=@'(?i)\\(baseclient|BASupApp|DWAgent|ITSMAgent|level|Atera|radmin|srserver|rvagent|intouch)\.exe$'
 | where (FolderPath matches regex r_1 or FolderPath matches regex r_2 or FolderPath matches regex r_3)
 | extend set_DeviceName=iff(count_distinct_DeviceName>5, strcat("Too many (", count_distinct_DeviceName, ")"), set_DeviceName)
-| summarize TotalEvents=sum(count_), DeviceCount=count_distinct(set_DeviceName), Devices=make_set(set_DeviceName), Processes=make_set(FolderPath), LastSeen=max(max_Timestamp) by RAT
+| summarize TotalEvents=sum(count_), DeviceCount=count_distinct(set_DeviceName), Devices=make_set(set_DeviceName), Processes=make_set(FolderPath), LastSeen=max(max_TimeGenerated) by RAT
 | sort by DeviceCount desc, TotalEvents desc
 | sort by DeviceCount asc
 ```
