@@ -13,7 +13,7 @@ If a password has not been changed for years, it might be that the account does 
 
 ## Defender XDR
 ```KQL
-AADSignInEventsBeta
+EntraIdSignInEvents
 | where Timestamp > ago(30d)
 // Collect the last event for each account
 | summarize arg_max(Timestamp, *) by AccountObjectId

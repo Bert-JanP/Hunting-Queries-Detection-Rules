@@ -21,7 +21,7 @@ Adversaries may sync a OneDrive to their device to exfiltrate the data.
 ```KQL
 let Threshold = 1500; // Change depeding on org needs.
 let TimeFrame = 10m;
-let EntraUserIPInfo = AADSignInEventsBeta
+let EntraUserIPInfo = EntraIdSignInEvents
     // Filter only successful logins
     | where ErrorCode == 0
     | summarize IPEventCount = count() by IPAddress, AccountObjectId

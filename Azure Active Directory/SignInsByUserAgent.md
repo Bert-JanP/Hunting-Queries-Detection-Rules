@@ -9,7 +9,7 @@ The query can be extended by filtering on succesful and failed sign ins.
 
 ## Defender XDR
 ```KQL
-AADSignInEventsBeta
+EntraIdSignInEvents
 | summarize count() by UserAgent
 | sort by count_
 ```

@@ -11,7 +11,7 @@
 #### Description
 This query lists successful Entra ID sign-ins were device code authentication is used from an unmanaged device. This means that a device which is not managed by your organization has succesfully met the conditions to sign-in to your tenant using a managment API In addition you can filter on the previously set conditions in combination with a risk during sign-in to filter on cases that may have more priority.
 
-The solutions for Sentinel (SigninLogs) and Defender XDR (AADSignInEventsBeta) differ slightly, but have the same output.
+The solutions for Sentinel (SigninLogs) and Defender XDR (EntraIdSignInEvents) differ slightly, but have the same output.
 
 You can also include a filter for the Microsoft Authentication Broker application, appId = 29d9ed98-a469-4536-ade2-f981bc1d605e. This application can generate a bunch of false positives in the results, due to benign onboarding activities.
 
@@ -24,12 +24,12 @@ An adversary managed to succesfully sign-in to your organization using device co
 
 ## Defender XDR
 ```KQL
-AADSignInEventsBeta
+EntraIdSignInEvents
 // Filter only successful sign-ins
 | where ErrorCode == 0
 | where EndpointCall == "Cmsi:Cmsi"
 // Filter on unmanaged devices
-| where isempty(AadDeviceId)
+| where isempty(EntraIdDeviceId)
 // Optionally filter only on sign-ins with a risklevel associated with the sign-in
 //| where RiskLevelDuringSignIn in(10, 50, 100)
 | project-reorder TimeGenerated, AccountUpn, EndpointCall, ErrorCode, RiskLevelDuringSignIn, Application, ApplicationId, Country, IPAddress

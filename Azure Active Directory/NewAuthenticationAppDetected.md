@@ -22,11 +22,11 @@ A malicious actor installs a malicious app in your environment. This app can the
 
 ## Defender XDR
 ```KQL
-let KnownApps = AADSignInEventsBeta
+let KnownApps = EntraIdSignInEvents
     // Adjust the timerange depending on the retention period
     | where Timestamp  between (ago(30d) .. ago(2d))
     | distinct Application;
-AADSignInEventsBeta
+EntraIdSignInEvents
 | where Timestamp > ago(2d)
 | where not(Application in~ (KnownApps))
 // If the AppID is empty then it is a third party App.
