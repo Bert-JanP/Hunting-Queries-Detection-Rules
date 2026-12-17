@@ -12,7 +12,7 @@ The risk is that an actor uses an rare IP address to sign into your tenant.
 
 ## Defender XDR
 ```KQL
-AADSignInEventsBeta
+EntraIdSignInEvents
 | summarize IPsUsed = make_set(IPAddress), locations = make_set(Country) by AccountObjectId
 | extend CountIP = array_length(IPsUsed)
 | project-reorder CountIP
