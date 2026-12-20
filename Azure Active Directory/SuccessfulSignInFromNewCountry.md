@@ -10,13 +10,13 @@ An adversary signs in from a new country to your azure AD tenant.
 
 ## Defender XDR
 ```KQL
-let KnownCountries = AADSignInEventsBeta
+let KnownCountries = EntraIdSignInEvents
     | where Timestamp > ago(30d) and Timestamp < ago(3d)
     // Only filter on successful logins
     | where ErrorCode == 0
     | where isnotempty(Country)
     | distinct Country;
-AADSignInEventsBeta
+EntraIdSignInEvents
 | where Timestamp > ago(3d)
 | where ErrorCode == 0
 | where isnotempty(Country)

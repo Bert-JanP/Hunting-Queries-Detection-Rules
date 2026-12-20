@@ -12,10 +12,10 @@ A malicious actor signs in to your tenant with a user agent that is not user in 
 
 ## Defender XDR
 ```KQL
-let KnownUserAgents = AADSignInEventsBeta
+let KnownUserAgents = EntraIdSignInEvents
   | where Timestamp > ago(30d) and Timestamp < ago(3d)
   | distinct UserAgent;
-AADSignInEventsBeta
+EntraIdSignInEvents
 | where Timestamp > ago(3d)
 | where UserAgent !in (KnownUserAgents)
 | project Timestamp, UserAgent, ErrorCode, AccountObjectId,AccountDisplayName, IPAddress

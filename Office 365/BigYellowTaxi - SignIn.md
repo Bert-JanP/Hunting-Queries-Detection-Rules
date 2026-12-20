@@ -13,7 +13,7 @@ The Big Yellow Taxi detections are based on the compromise of the state departme
 
 This KQL query detects when an IP with a low successful interactive signin rate synchronizes a mailbox.
 
-Be aware: The query for XDR and Sentinel are build with different tables. Defender XDR uses both CloudAppEvents and AADSignInEventsBeta, while Sentinel is build based on the OfficeActivity and SigninLogs tables.
+Be aware: The query for XDR and Sentinel are build with different tables. Defender XDR uses both CloudAppEvents and EntraIdSignInEvents, while Sentinel is build based on the OfficeActivity and SigninLogs tables.
 
 #### Risk
 An actor might have compromised the credentials of an useraccount and synchronizes the mailbox.
@@ -45,7 +45,7 @@ let LargeSyncOperations = MailBoxSyncOperations
 | extend GeoIPInfo = geo_info_from_ip_address(IPAddress)
 | extend country = tostring(parse_json(GeoIPInfo).country);
 LargeSyncOperations
-| join kind=inner (AADSignInEventsBeta | where TimeGenerated > startofday(ago(TimeFrame)) and LogonType == '["interactiveUser"]' | project ErrorCode, AccountUpn = tolower(AccountUpn), IPAddress | summarize TotalSuccess = countif(ErrorCode == 0), TotalFailed = countif(ErrorCode != 0) by AccountUpn, IPAddress) on $left.IPAddress == $right.IPAddress, $left.UserId == $right.AccountUpn
+| join kind=inner (EntraIdSignInEvents | where TimeGenerated > startofday(ago(TimeFrame)) and LogonType == '["interactiveUser"]' | project ErrorCode, AccountUpn = tolower(AccountUpn), IPAddress | summarize TotalSuccess = countif(ErrorCode == 0), TotalFailed = countif(ErrorCode != 0) by AccountUpn, IPAddress) on $left.IPAddress == $right.IPAddress, $left.UserId == $right.AccountUpn
 // Filter only on IPs with low successrate 
 | where TotalSuccess <= MaxSuccess
 ```

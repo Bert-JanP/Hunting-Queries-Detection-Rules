@@ -23,10 +23,10 @@ Adversary in the middle phishing has successfully been peformed on a user and th
 
 ## Defender XDR
 ```KQL
-AADSignInEventsBeta
+EntraIdSignInEvents
 | where Application == "OfficeHome"
 | where AccountUpn has "@"
-| where isempty(AadDeviceId)
+| where isempty(EntraIdDeviceId)
 | summarize RiskLevels = make_set(RiskLevelDuringSignIn), ResultTypes = make_set(ErrorCode), IPs = make_set(IPAddress), Useragents = make_set(UserAgent) by CorrelationId, AccountUpn, IPAddress
 // Optional to only filter on events with a RiskLevel during the sign-in
 //| where RiskLevels has_any (10, 50, 100)
